@@ -1,0 +1,33 @@
+{
+  "name": "apiwatch-monorepo",
+  "private": true,
+  "version": "2.0.0",
+  "description": "APIWatch - AI-Powered API Monitoring, Incident Management, and Failure Diagnosis Platform",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client",
+    "demo-api"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client,demo -c blue,green,magenta \"npm --workspace=server run dev\" \"npm --workspace=client run dev\" \"npm --workspace=demo-api run dev\"",
+    "start": "npm run build && node --env-file-if-exists=.env server/src/server.js",
+    "build": "npm --workspace=client run build",
+    "migrate": "npm --workspace=server run migrate",
+    "seed": "npm --workspace=server run seed",
+    "db:init": "npm --workspace=server run db:init",
+    "test": "npm --workspace=server run test",
+    "test:unit": "npm --workspace=server run test:unit",
+    "test:integration": "npm --workspace=server run test:integration",
+    "test:concurrency": "npm --workspace=server run test:concurrency",
+    "test:mysql": "npm --workspace=server run test:mysql",
+    "test:chroma": "npm --workspace=server run test:chroma",
+    "test:ai": "npm --workspace=server run test:ai",
+    "test:e2e": "playwright test",
+    "lint": "npm --workspace=server run lint && npm --workspace=client run lint"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "concurrently": "^9.1.2"
+  }
+}
