@@ -1,6 +1,6 @@
 # APIWatch · API monitoring and incident diagnosis
 
-[![Unit tests](https://github.com/Rishav1904/APIwatch/actions/workflows/project-checks.yml/badge.svg)](https://github.com/Rishav1904/APIwatch/actions/workflows/project-checks.yml)
+[![Unit tests](https://github.com/Rishav1904/APIWatch/actions/workflows/project-checks.yml/badge.svg)](https://github.com/Rishav1904/APIWatch/actions/workflows/project-checks.yml)
 
 When a checkout endpoint starts returning 503s, APIWatch groups repeated failures into one incident. It checks service dependencies and retrieves past incidents and documentation to suggest where to investigate first.
 
