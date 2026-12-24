@@ -1,6 +1,10 @@
-# APIWatch — AI-Powered API Monitoring, Incident Management & Failure Diagnosis
+# APIWatch · API monitoring and incident diagnosis
 
-APIWatch is a production-grade, multi-tenant SRE observability and context-aware failure diagnosis platform. It monitors API availability and latency continuously, detects statistical performance anomalies, correlates cascading failures across a directed service dependency graph, deduplicates outage storms atomically in MySQL 8, and synthesizes **citation-verified** troubleshooting guidance using **LangChain.js, Google Gemini, and persistent ChromaDB**.
+[![Unit tests](https://github.com/Rishav1904/APIwatch/actions/workflows/project-checks.yml/badge.svg)](https://github.com/Rishav1904/APIwatch/actions/workflows/project-checks.yml)
+
+When a checkout endpoint starts returning 503s, APIWatch groups repeated failures into one incident. It checks service dependencies and retrieves past incidents and documentation to suggest where to investigate first.
+
+[Walk through a demo](docs/DEMO.md) · [Explore the REST API](docs/API.md) · [Read the testing guide](docs/TESTING.md)
 
 ---
 
@@ -136,17 +140,9 @@ docker compose --profile full up -d --build
 
 ---
 
-## Development Demo Credentials
+## Local demo accounts
 
-Seeded via `npm run seed` / `npm run db:init`:
-
-| Role | Email | Password | Permissions |
-| :--- | :--- | :--- | :--- |
-| **ADMIN** | `admin@apiwatch.dev` | `Password123!` | Full workspace, members, endpoints, incidents, KB, AI, settings |
-| **DEVELOPER** | `dev@apiwatch.dev` | `Password123!` | Endpoints, API Tester, incidents, notes, KB uploads, AI |
-| **VIEWER** | `viewer@apiwatch.dev` | `Password123!` | Read-only dashboards, history, incidents, analytics, KB |
-
----
+Use your local seed configuration for the admin, developer and viewer accounts. Keep passwords out of shared documentation.
 
 ## Running Tests & Linting
 
